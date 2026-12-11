@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be any integer. The hypercube $Q_n$ has vertex set $V=\\{0,1\\}^n$, and two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "cube-dimension-and-adjacency",
+      "lean_fragment": "  ∀ (n : ℕ), 2 ≤ n →\n    let Vertex := Fin n → Bool\n    let adjacent : Vertex → Vertex → Prop :=\n      fun x y => ∃! i : Fin n, x i ≠ y i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M$ be any matching in $Q_n$, and let $V(M)$ be its set of endpoints.",
+      "id": "arbitrary-matching",
+      "lean_fragment": "    ∀ (T : Set Vertex) (m : ℕ) (endpoints : (Fin m × Bool) ↪ Vertex),\n      (∀ i : Fin m, adjacent (endpoints (i, false)) (endpoints (i, true))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T\\subseteq V$ satisfy $T\\cap V(M)=\\varnothing$. Put $A=T\\cup V(M)$ and $B=V\\setminus A$.",
+      "id": "disjointness-and-boundary",
+      "lean_fragment": "      Disjoint T (Set.range endpoints) →\n      let A : Set Vertex := T ∪ Set.range endpoints\n      (∀ t ∈ T, ∀ a ∈ A, ∀ b ∈ A, adjacent t a → adjacent t b → a = b) →\n      ∃ f : {t : Vertex // t ∈ T} ↪ {b : Vertex // b ∉ A},",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $|N_{Q_n}(t)\\cap A|\\le 1$ for every $t\\in T$, where $N_{Q_n}(t)$ is the set of neighbors of $t$.",
+      "id": "local-neighbor-bound",
+      "lean_fragment": "(∀ t ∈ T, ∀ a ∈ A, ∀ b ∈ A, adjacent t a → adjacent t b → a = b) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the assumptions below, does the bipartite graph with parts $T$ and $B$ and with all the edges of $Q_n$ between them always have a matching saturating $T$? Equivalently, must there exist an injective map $f\\colon T\\to B$ such that $t$ and $f(t)$ are adjacent in $Q_n$ for every $t\\in T$?",
+      "id": "saturation-and-edge-embedding",
+      "lean_fragment": "      ∃ f : {t : Vertex // t ∈ T} ↪ {b : Vertex // b ∉ A},\n        ∀ t : {v : Vertex // v ∈ T}, adjacent t.val (f t).val",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes an arbitrary matching by indexing its distinct adjacent endpoints and asks for an injective assignment of exterior neighbors to all vertices on the designated side.",
+      "credit": "Rafik Sahbi introduced the feasible-pair setup and posed this Hall-type question in his September 2026 preprint Sub-quorum colorings of graphs. The present contribution formalizes his question.",
+      "motivation": "Sahbi isolated a matching across the boundary of a feasible pair in a hypercube. Covering every vertex of the designated side would give the boundary cardinality inequality used in his reduction of the sub-quorum coloring conjecture.",
+      "statement": "Under the assumptions below, does the bipartite graph with parts $T$ and $B$ and with all the edges of $Q_n$ between them always have a matching saturating $T$? Equivalently, must there exist an injective map $f\\colon T\\to B$ such that $t$ and $f(t)$ are adjacent in $Q_n$ for every $t\\in T$?",
+      "title": "Sahbi’s Hall-type matching question for hypercubes"
+    },
+    "zh": {
+      "contribution": "Lean 用带编号且两两不同的端点表示任意匹配，逐边要求端点相邻，并要求为指定一侧的每个顶点指派互不重复的外部邻点。",
+      "credit": "Rafik Sahbi 在二〇二六年九月的预印本《Sub-quorum colorings of graphs》中定义了所用的可行对，并提出这项 Hall 型问题。此处形式化的是他的提问。",
+      "motivation": "Sahbi 在超立方体的可行对中提出了一个跨越边界的匹配问题。若该匹配覆盖指定一侧的每个顶点，即可得到他在归约子法定人数染色猜想时所需的边界基数不等式。",
+      "statement": "在下列条件下，以 $T$ 和 $B$ 为两侧、以 $Q_n$ 中连接两侧的所有边为边的二部图，是否总有一个饱和 $T$ 的匹配？等价地，是否必有单射 $f\\colon T\\to B$，使得每个 $t\\in T$ 都与 $f(t)$ 在 $Q_n$ 中相邻？",
+      "title": "Sahbi 提出的超立方体 Hall 型匹配问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-184606-A1B9-SahbiHypercubeHallMatching",
+  "review_scope": {
+    "boundary_cases": "Dimension two is included. Both the marked matching and the chosen set may be empty. A matching saturating an empty chosen set is represented by the unique empty embedding.",
+    "correspondence": {
+      "conclusion": "Every chosen vertex is assigned an exterior cube neighbor, with distinct chosen vertices assigned distinct exterior vertices. This is the existence of a matching saturating the chosen side.",
+      "correspondence": "Every finite matching admits an enumeration and a choice of endpoint order for each edge. Every permitted enumeration encodes such a matching, and an embedding along cube edges corresponds in both directions to a saturating matching.",
+      "definitions": "The cube consists of binary coordinate vectors with edges at Hamming distance one. The marked matching is encoded by distinct indexed endpoints. The two sides are the chosen vertex set and the complement of its union with those endpoints.",
+      "hypotheses": "For each dimension at least two, take any matching and any vertex set disjoint from its endpoints. Each chosen vertex must have at most one neighbor in the union with the endpoints.",
+      "reviewer": "site-review-y4eCML-t9oLNnTcU7H7YL6e2V0TLj55i3NfXlL5Jo4o",
+      "scope": "The target is the separately stated Hall-type strengthening in the final paragraph of subsection Two on page eleven. The preceding boundary bound and Conjecture Six dot Four are consequences in Sahbi’s reduction.",
+      "source_statement": "Section Six, subsection Two, asks for a matching saturating the designated side across the cube boundary of every feasible pair in dimension at least two."
+    },
+    "dependencies": "The source uses the feasible-pair definition before Lemma Five dot Four and the cube definition in Section Six. The Lean target imports Mathlib and defines adjacency and the set conditions directly.",
+    "domains": "Dimensions are natural numbers at least two. The graph has finitely many Boolean vectors. The chosen set is any subset of these vertices, and the matching can have any finite number of edges.",
+    "nonvacuity": "In dimension two, an empty marked matching and a chosen set consisting of one vertex satisfy all premises. The chosen vertex has two neighbors in the exterior.",
+    "preparer": "site-publication-de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
+    "reviewer": "site-review-y4eCML-t9oLNnTcU7H7YL6e2V0TLj55i3NfXlL5Jo4o",
+    "source_sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572",
+    "target_digest": "a60cb9884a3bac3fe0cd211a6ffd76b373dbeb011ab87b013fe1e8f1773235c0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafik Sahbi"
+    ],
+    "locator": "Section Six, subsection Two, final paragraph on page eleven. Pages six and seven, definition of a feasible pair immediately before Lemma Five dot Four.",
+    "path": "README.md",
+    "prior_credit": "Rafik Sahbi posed the matching question using the feasible pairs introduced for his auxiliary optimization bound.",
+    "revision": "de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
+    "sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572"
+  },
+  "source_digest": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572",
+  "sources": {
+    "README.md": {
+      "sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 2 ≤ n →\n    let Vertex := Fin n → Bool\n    let adjacent : Vertex → Vertex → Prop :=\n      fun x y => ∃! i : Fin n, x i ≠ y i\n    ∀ (T : Set Vertex) (m : ℕ) (endpoints : (Fin m × Bool) ↪ Vertex),\n      (∀ i : Fin m, adjacent (endpoints (i, false)) (endpoints (i, true))) →\n      Disjoint T (Set.range endpoints) →\n      let A : Set Vertex := T ∪ Set.range endpoints\n      (∀ t ∈ T, ∀ a ∈ A, ∀ b ∈ A, adjacent t a → adjacent t b → a = b) →\n      ∃ f : {t : Vertex // t ∈ T} ↪ {b : Vertex // b ∉ A},\n        ∀ t : {v : Vertex // v ∈ T}, adjacent t.val (f t).val\n",
+    "state": "preparing",
+    "target_digest": "a60cb9884a3bac3fe0cd211a6ffd76b373dbeb011ab87b013fe1e8f1773235c0"
+  },
+  "target_id": "proposition"
+}
