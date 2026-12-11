@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included, and equal vectors have no differing coordinate, so a vertex never neighbors itself.",
+      "clause": "cube-dimension-and-adjacency",
+      "conclusion": "All edges used by the initial matching and the sought matching obey this same cube adjacency.",
+      "definitions": "A vertex is a binary string of the given length. Unique-coordinate disagreement defines the undirected cube adjacency and excludes loops.",
+      "dependencies": "The cube definition appears at the start of Section Six. Finite coordinate indices and Boolean values implement it directly.",
+      "hypotheses": "The only dimensional premise is the lower bound two. It applies before the choice of a feasible pair.",
+      "nonvacuity": "In dimension two, the all-zero vertex and the vertex with only the first bit set are adjacent.",
+      "quantifiers": "Every integer dimension at least two is included. Natural numbers with the stated lower bound index exactly those dimensions.",
+      "scope_and_credit": "Sahbi gives the binary-cube definition on page nine and the dimensional scope of the general question on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero edge count represents the empty matching. Reversing the two Boolean labels on an edge leaves its endpoint set unchanged.",
+      "clause": "arbitrary-matching",
+      "conclusion": "The conclusion must hold for the chosen matching, whose endpoint set is the range of the embedding.",
+      "definitions": "Each finite index names one edge with two Boolean-labelled endpoints. Injectivity forces all endpoints to be distinct.",
+      "dependencies": "Every matching in a finite cube has a finite edge enumeration and its edges admit endpoint orderings.",
+      "hypotheses": "The two endpoints at each index are cube neighbors, so every indexed pair is an actual cube edge.",
+      "nonvacuity": "The empty matching and any single cube edge both provide valid matching inputs in dimension two.",
+      "quantifiers": "The target accepts every finite matching by quantifying over each natural edge count and every endpoint embedding satisfying the edge premise.",
+      "scope_and_credit": "The feasible-pair definition before Sahbi’s Lemma Five dot Four allows every matching of the host graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With an empty marked matching the interior is the chosen set itself. The complement is always taken inside the full cube.",
+      "clause": "disjointness-and-boundary",
+      "conclusion": "The conclusion uses exterior vertices only, because the codomain subtype consists of vertices outside the union.",
+      "definitions": "The endpoint set is the embedding range. Its union with the chosen set forms the interior set, whose vertex complement is the exterior.",
+      "dependencies": "The endpoint range is fixed by the matching clause, and complement membership is expressed by negated membership in the union.",
+      "hypotheses": "The chosen set and the endpoint set must be disjoint. This is exactly the empty intersection condition in the manuscript.",
+      "nonvacuity": "A singleton chosen set with an empty marked matching supplies a nonempty chosen side and a nonempty exterior in dimension two.",
+      "quantifiers": "The chosen set ranges over all subsets of cube vertices for every encoded matching. The two derived sets are determined by these choices.",
+      "scope_and_credit": "Sahbi defines the disjointness in the feasible-pair setup and names the union and its complement on page eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A chosen vertex is allowed zero or one neighbor in the union. When there are no chosen vertices the local premise is vacuous.",
+      "clause": "local-neighbor-bound",
+      "conclusion": "A feasible pair satisfying this bound is subject to the full saturating matching conclusion for that same chosen set.",
+      "definitions": "The relevant neighborhood is open and is intersected with the union of the chosen set and all marked endpoints.",
+      "dependencies": "Adjacency is the unique-coordinate predicate fixed in the first clause. The pairwise equality condition needs no choice of an internal neighbor.",
+      "hypotheses": "Any two adjacent vertices in the union must coincide. This is equivalent to that neighborhood intersection having cardinality at most one.",
+      "nonvacuity": "With an empty marked matching and a singleton chosen set the sole chosen vertex has no neighbor in the union.",
+      "quantifiers": "The bound applies to each chosen vertex. For each such vertex Lean considers every pair of candidate neighbors in the union.",
+      "scope_and_credit": "Sahbi states this exact bound in the feasible-pair definition and repeats it in the Hall-type strengthening.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty chosen side has an empty matching. Saturation requires coverage of the chosen side while allowing unused vertices in the exterior.",
+      "clause": "saturation-and-edge-embedding",
+      "conclusion": "An embedding assigns an exterior neighbor to every chosen vertex and makes those neighbors distinct. Conversely the unique exterior partners of a saturating matching define such an embedding.",
+      "definitions": "A matching saturates the chosen side when each chosen vertex has exactly one incident matching edge across to the exterior side.",
+      "dependencies": "The set complement gives the exterior subtype and Lean embedding supplies injectivity. The pointwise condition supplies adjacency.",
+      "hypotheses": "The only pairs allowed as matching edges join the chosen side to the exterior and satisfy cube adjacency.",
+      "nonvacuity": "In dimension two with one chosen vertex and no marked edges, either of its exterior neighbors can be used as its partner.",
+      "quantifiers": "For each permitted dimension and feasible pair there must exist one embedding defined on every chosen vertex.",
+      "scope_and_credit": "This is Sahbi’s separately stated question on page eleven. Its existence claim implies the preceding boundary size inequality used for Conjecture Six dot Four.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ae9f9abb553266895d69bb22a04070ecedbc735b9e073971801d62861f5b2604",
+  "repository": "lean4human/L4H-20261211-184606-A1B9-SahbiHypercubeHallMatching",
+  "reviewer_operation": "site-review-y4eCML-t9oLNnTcU7H7YL6e2V0TLj55i3NfXlL5Jo4o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sahbi’s final paragraph in Section Six, subsection Two, inherits the arbitrary feasible pair and the boundary definitions from the preceding paragraph. The feasible-pair definition immediately before Lemma Five dot Four supplies disjointness and the local neighbor bound. The cube definition and dimensional convention are given on pages nine and ten. The audited clauses cover these premises and the existence of a matching saturating the chosen side, including the equivalent edge-preserving embedding in the frozen manuscript.",
+  "source_digest": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572",
+  "target_id": "proposition"
+}
