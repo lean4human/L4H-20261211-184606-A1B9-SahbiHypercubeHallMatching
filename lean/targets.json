@@ -24,6 +24,30 @@
           "value": "本题问超立方体边界上是否有一个覆盖指定一侧全部顶点的匹配。这样的匹配给出边界的基数上界，从而为 Sahbi 的子法定人数染色猜想提供一条证明途径。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension two is included. Both the marked matching and the chosen set may be empty. A matching saturating an empty chosen set is represented by the unique empty embedding.",
+        "correspondence": {
+          "conclusion": "Every chosen vertex is assigned an exterior cube neighbor, with distinct chosen vertices assigned distinct exterior vertices. This is the existence of a matching saturating the chosen side.",
+          "correspondence": "Every finite matching admits an enumeration and a choice of endpoint order for each edge. Every permitted enumeration encodes such a matching, and an embedding along cube edges corresponds in both directions to a saturating matching.",
+          "definitions": "The cube consists of binary coordinate vectors with edges at Hamming distance one. The marked matching is encoded by distinct indexed endpoints. The two sides are the chosen vertex set and the complement of its union with those endpoints.",
+          "hypotheses": "For each dimension at least two, take any matching and any vertex set disjoint from its endpoints. Each chosen vertex must have at most one neighbor in the union with the endpoints.",
+          "reviewer": "site-review-y4eCML-t9oLNnTcU7H7YL6e2V0TLj55i3NfXlL5Jo4o",
+          "scope": "The target is the separately stated Hall-type strengthening in the final paragraph of subsection Two on page eleven. The preceding boundary bound and Conjecture Six dot Four are consequences in Sahbi’s reduction.",
+          "source_statement": "Section Six, subsection Two, asks for a matching saturating the designated side across the cube boundary of every feasible pair in dimension at least two."
+        },
+        "dependencies": "The source uses the feasible-pair definition before Lemma Five dot Four and the cube definition in Section Six. The Lean target imports Mathlib and defines adjacency and the set conditions directly.",
+        "domains": "Dimensions are natural numbers at least two. The graph has finitely many Boolean vectors. The chosen set is any subset of these vertices, and the matching can have any finite number of edges.",
+        "evidence": {
+          "audit_sha256": "5b069e215886f4d5033a8f89bd108b3712972079edbbdc97d9149d07dff11348",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ae9f9abb553266895d69bb22a04070ecedbc735b9e073971801d62861f5b2604"
+        },
+        "nonvacuity": "In dimension two, an empty marked matching and a chosen set consisting of one vertex satisfy all premises. The chosen vertex has two neighbors in the exterior.",
+        "preparer": "site-publication-de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
+        "reviewer": "site-review-y4eCML-t9oLNnTcU7H7YL6e2V0TLj55i3NfXlL5Jo4o",
+        "source_sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572",
+        "target_digest": "a60cb9884a3bac3fe0cd211a6ffd76b373dbeb011ab87b013fe1e8f1773235c0"
+      },
       "source": {
         "authors": [
           "Rafik Sahbi"
@@ -34,7 +58,7 @@
         "revision": "de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
         "sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a60cb9884a3bac3fe0cd211a6ffd76b373dbeb011ab87b013fe1e8f1773235c0"
     }
   }
