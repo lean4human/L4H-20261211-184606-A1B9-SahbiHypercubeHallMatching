@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-184606-A1B9-SahbiHypercubeHallMatching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under the assumptions below, does the bipartite graph with parts $T$ and $B$ and with all the edges of $Q_n$ between them always have a matching saturating $T$? Equivalently, must there exist an injective map $f\\colon T\\to B$ such that $t$ and $f(t)$ are adjacent in $Q_n$ for every $t\\in T$?",
+          "title": "Sahbi’s Hall-type matching question for hypercubes",
+          "value": "The question asks for a matching covering every vertex on one side of a boundary in a hypercube. Such a matching would imply the boundary cardinality bound that Sahbi used to reduce his sub-quorum coloring conjecture."
+        },
+        "zh": {
+          "statement": "在下列条件下，以 $T$ 和 $B$ 为两侧、以 $Q_n$ 中连接两侧的所有边为边的二部图，是否总有一个饱和 $T$ 的匹配？等价地，是否必有单射 $f\\colon T\\to B$，使得每个 $t\\in T$ 都与 $f(t)$ 在 $Q_n$ 中相邻？",
+          "title": "Sahbi 提出的超立方体 Hall 型匹配问题",
+          "value": "本题问超立方体边界上是否有一个覆盖指定一侧全部顶点的匹配。这样的匹配给出边界的基数上界，从而为 Sahbi 的子法定人数染色猜想提供一条证明途径。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafik Sahbi"
+        ],
+        "locator": "Section Six, subsection Two, final paragraph on page eleven. Pages six and seven, definition of a feasible pair immediately before Lemma Five dot Four.",
+        "path": "README.md",
+        "prior_credit": "Rafik Sahbi posed the matching question using the feasible pairs introduced for his auxiliary optimization bound.",
+        "revision": "de3006f3d63f1fd2dbfd1f4761f78fbdcf6d3337",
+        "sha256": "48d4c2391855a7da803539e0d16a26c172f1cc2b5bbb65067c8f5c2c5c7dc572"
+      },
+      "state": "preparing",
+      "target_digest": "a60cb9884a3bac3fe0cd211a6ffd76b373dbeb011ab87b013fe1e8f1773235c0"
+    }
+  }
 }
